@@ -1,4 +1,4 @@
-Vignette on using Bayesian neural networks to predict diabetes progression and quantify predictive uncertainty, created as a class project for PSTAT197A in Fall 2025.
+Vignette on using Bayesian neural networks to predict diabetes progression and quantify predictive uncertainty; created as a class project for PSTAT197A in Fall 2025.
 
 ## Contributors
 
@@ -10,34 +10,28 @@ Vignette on using Bayesian neural networks to predict diabetes progression and q
 
 ## Vignette abstract
 
-This vignette uses scikit-learn’s diabetes dataset to predict a continuous measure of disease progression one year after baseline from ten baseline features. The draft notebooks fit a deterministic neural network as a baseline, use variational inference to estimate uncertainty in network weights, and illustrate how a probabilistic output layer can also model observation noise. The regression notebook reports test root mean squared error and interval coverage, while the Hamiltonian Monte Carlo (HMC) notebook samples network weights and reports sampler diagnostics such as acceptance rate and effective sample size.
+This vignette uses ten baseline features from 442 patients in scikit-learn’s diabetes dataset to predict a continuous measure of disease progression one year later. The notebooks start with a deterministic neural network and use variational inference, Hamiltonian Monte Carlo (HMC), and random-walk Metropolis–Hastings to estimate uncertainty in network weights. In the saved HMC and variational inference comparison, test root mean squared error was 0.707 and 0.727, respectively, on the standardized target. In the separate Metropolis–Hastings example, 95% interval coverage on the test set rose from 32.6% for intervals based on weight uncertainty alone to 94.4% when the model included observation noise.
 
 ## Repository contents
 
-- [`scripts/drafts/BNN-diabetes-toy.ipynb`](scripts/drafts/BNN-diabetes-toy.ipynb) contains the baseline regression model, residual plots, and variational Bayesian models with point and probabilistic outputs.
-- [`scripts/drafts/BNN-MCMC-Demo.ipynb`](scripts/drafts/BNN-MCMC-Demo.ipynb) introduces variational inference, then defines a Gaussian likelihood and weight prior for HMC and examines the resulting samples.
-- [`requirements.txt`](requirements.txt) lists the project’s pinned Python dependencies. Both notebooks load the example data through `sklearn.datasets.load_diabetes`.
+- `scripts/drafts/` contains the three Jupyter notebooks. Each loads the example data directly from scikit-learn.
+  - [BNN-diabetes-toy.ipynb](scripts/drafts/BNN-diabetes-toy.ipynb) fits the baseline, checks residuals, and uses variational inference to explore weight uncertainty and a probabilistic output layer.
+  - [BNN-MCMC-Demo.ipynb](scripts/drafts/BNN-MCMC-Demo.ipynb) compares HMC and variational inference using test error, interval coverage, and predictive checks. It also reports HMC diagnostics, including acceptance rate, effective sample size, and split R-hat.
+  - [MHMC-Hamiltonian.ipynb](scripts/drafts/MHMC-Hamiltonian.ipynb) implements random-walk Metropolis–Hastings in NumPy and evaluates intervals with and without Gaussian observation noise.
+- [requirements.txt](requirements.txt) in the repository root lists the original Python dependency pins.
 
 ## Reference list
 
-- Blundell, C., Cornebise, J., Kavukcuoglu, K., & Wierstra, D. (2015). [Weight Uncertainty in Neural Network](https://proceedings.mlr.press/v37/blundell15.html). Proceedings of the 32nd International Conference on Machine Learning.
-- TensorFlow Probability. [HamiltonianMonteCarlo API documentation](https://www.tensorflow.org/probability/api_docs/python/tfp/mcmc/HamiltonianMonteCarlo).
-- scikit-learn. [Diabetes dataset documentation](https://scikit-learn.org/stable/modules/generated/sklearn.datasets.load_diabetes.html).
+- Blundell, C., Cornebise, J., Kavukcuoglu, K., & Wierstra, D. (2015). A variational approach to learning distributions over neural network weights. [Weight Uncertainty in Neural Network](https://proceedings.mlr.press/v37/blundell15.html)
+- Neal, R. M. (2011). An introduction to Hamiltonian Monte Carlo. [MCMC Using Hamiltonian Dynamics](https://arxiv.org/abs/1206.1901)
+- Hastings, W. K. (1970). The original generalization of the Metropolis sampling algorithm. [Monte Carlo Sampling Methods Using Markov Chains and Their Applications](https://doi.org/10.1093/biomet/57.1.97)
+- scikit-learn. Dataset features, target, and loading instructions. [Diabetes dataset documentation](https://scikit-learn.org/stable/modules/generated/sklearn.datasets.load_diabetes.html)
 
 ## Usage
 
-1. Create and activate a Python virtual environment. The saved HMC notebook records Python 3.11.9.
-2. From the repository root, install the listed dependencies and the additional packages imported by the notebooks. Choose a `tf-keras` release compatible with your TensorFlow installation.
-
-   ```sh
-   python -m pip install -r requirements.txt
-   python -m pip install notebook matplotlib scipy tf-keras
-   python -m notebook
-   ```
-
-3. Open `BNN-diabetes-toy.ipynb` first for the baseline and variational models, then open `BNN-MCMC-Demo.ipynb` for posterior sampling. Run each notebook from the top in a fresh kernel so its legacy Keras setting takes effect before TensorFlow is imported.
-4. Treat both notebooks as drafts. The diabetes notebook has saved errors in variational model cells and references undefined variables in its final comparison. The HMC notebook’s final prediction cell is unfinished, so its worked example ends with posterior samples and sampler diagnostics.
+1. Use a Python 3.11 environment with the notebook dependencies, including compatible versions of TensorFlow, TensorFlow Probability, and legacy Keras (`tf-keras`).
+2. Open the notebooks in VS Code or Jupyter. Start with `BNN-diabetes-toy.ipynb` and run each notebook from the top in a fresh kernel.
 
 ## Contributing
 
-Create a branch, make your changes, and open a pull request describing what changed and which notebook cells you reran. If you update model results, include the evaluation metric and any dependency changes needed to reproduce them.
+Create a branch and open a pull request describing what changed and which notebooks you reran. If you update model results, include the evaluation metrics and any environment changes needed to reproduce them.
