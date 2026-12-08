@@ -17,9 +17,10 @@ The notebooks begin with a deterministic neural network and then compare variati
 ## Repository contents
 
 - `scripts/drafts/` contains the three Jupyter notebooks. Each loads the example data directly from scikit-learn.
-  - [BNN-diabetes-toy.ipynb](scripts/drafts/BNN-diabetes-toy.ipynb) fits the baseline, checks residuals, and uses variational inference to explore weight uncertainty and a probabilistic output layer.
   - [BNN-MCMC-Demo.ipynb](scripts/drafts/BNN-MCMC-Demo.ipynb) compares HMC and variational inference using test error, interval coverage, and predictive checks. It also reports HMC diagnostics, including acceptance rate, effective sample size, and split R-hat.
   - [MHMC-Hamiltonian.ipynb](scripts/drafts/MHMC-Hamiltonian.ipynb) implements random-walk Metropolis–Hastings in NumPy and evaluates intervals with and without Gaussian observation noise.
+- `scripts/`
+  - [BNN-Demo.ipynb](scripts/BNN-Demo.ipynb) is the final notebook that combines HMC, VI, and MH as a full demonstrative walk through. 
 - [requirements.txt](requirements.txt) in the repository root lists the original Python dependency pins.
 
 ## Reference list
