@@ -1,4 +1,4 @@
-Vignette on using Bayesian neural networks to predict diabetes progression and quantify predictive uncertainty; created as a class project for PSTAT197A in Fall 2025.
+Vignette on using Bayesian neural networks to predict diabetes progression and quantify predictive uncertainty; created as a class project for PSTAT197A in Fall 2026.
 
 ## Contributors
 
