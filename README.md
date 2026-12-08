@@ -1,4 +1,4 @@
-Vignette on using Bayesian neural networks to predict diabetes progression and quantify predictive uncertainty; created as a class project for PSTAT197A in Fall 2025.
+Vignette on using Bayesian neural networks to predict diabetes progression and quantify predictive uncertainty; created as a class project for PSTAT197A in Fall 2026.
 
 ## Contributors
 
@@ -8,9 +8,11 @@ Vignette on using Bayesian neural networks to predict diabetes progression and q
 - Lucas Canez
 - Felix Ngo
 
-## Vignette abstract
+## Vignette Abstract
 
-This vignette uses ten baseline features from 442 patients in scikit-learn’s diabetes dataset to predict a continuous measure of disease progression one year later. The notebooks start with a deterministic neural network and use variational inference, Hamiltonian Monte Carlo (HMC), and random-walk Metropolis–Hastings to estimate uncertainty in network weights. In the saved HMC and variational inference comparison, test root mean squared error was 0.707 and 0.727, respectively, on the standardized target. In the separate Metropolis–Hastings example, 95% interval coverage on the test set rose from 32.6% for intervals based on weight uncertainty alone to 94.4% when the model included observation noise.
+This vignette explores the use of Bayesian neural networks (BNNs) to predict diabetes progression and quantify predictive uncertainty using the diabetes dataset from scikit-learn. The dataset contains baseline measurements from 442 patients, including 10 numerical features, and a continuous measure of disease progression one year after baseline. We use 353 observations for training and 89 for testing. Its relatively small sample size makes it useful for demonstrating how Bayesian methods account for uncertainty in model predictions.
+
+The notebooks begin with a deterministic neural network and then compare variational inference (VI), Hamiltonian Monte Carlo (HMC), and random-walk Metropolis–Hastings methods for estimating uncertainty in neural network weights. In the VI and HMC comparison, the models achieve test root mean squared errors (RMSE) of 0.727 and 0.707, respectively, on the standardized target. The separate Metropolis–Hastings example demonstrates the importance of accounting for observation noise: 95% predictive interval coverage on the test set increases from 32.6% when considering weight uncertainty alone to 94.4% when observation noise is included.
 
 ## Repository contents
 
