@@ -16,11 +16,9 @@ The notebooks begin with a deterministic neural network and then compare variati
 
 ## Repository contents
 
-- `scripts/drafts/` contains the three Jupyter notebooks. Each loads the example data directly from scikit-learn.
-  - [BNN-diabetes-toy.ipynb](scripts/drafts/BNN-diabetes-toy.ipynb) fits the baseline, checks residuals, and uses variational inference to explore weight uncertainty and a probabilistic output layer.
-  - [BNN-MCMC-Demo.ipynb](scripts/drafts/BNN-MCMC-Demo.ipynb) compares HMC and variational inference using test error, interval coverage, and predictive checks. It also reports HMC diagnostics, including acceptance rate, effective sample size, and split R-hat.
-  - [MHMC-Hamiltonian.ipynb](scripts/drafts/MHMC-Hamiltonian.ipynb) implements random-walk Metropolis–Hastings in NumPy and evaluates intervals with and without Gaussian observation noise.
-- [requirements.txt](requirements.txt) in the repository root lists the original Python dependency pins.
+- [`scripts/BNN-Demo.ipynb`](scripts/BNN-Demo.ipynb) is the primary vignette. It teaches Bayesian neural networks on the scikit-learn diabetes dataset, comparing variational inference, Hamiltonian Monte Carlo (HMC), and random-walk Metropolis–Hastings (MH). The comparison uses test error, interval coverage, prior and posterior predictive checks, PIT-ECDFs, and MCMC diagnostics (acceptance rate, effective sample size, split R-hat).
+- [`scripts/master_script.py`](scripts/master_script.py) is the line-annotated script that replicates the results in the vignette end-to-end.
+- [`requirements.txt`](requirements.txt) lists the Python dependency pins.
 
 ## Reference list
 
