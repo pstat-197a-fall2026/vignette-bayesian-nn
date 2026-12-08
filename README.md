@@ -10,47 +10,9 @@ Vignette on using Bayesian neural networks to predict diabetes progression and q
 
 ## Vignette Abstract
 
-This vignette uses ten baseline features from 442 patients in scikit-learn’s diabetes dataset to predict a continuous measure of disease progression one year later. The notebooks start with a deterministic neural network and use variational inference, Hamiltonian Monte Carlo (HMC), and random-walk Metropolis–Hastings to estimate uncertainty in network weights. In the saved HMC and variational inference comparison, test root mean squared error was 0.707 and 0.727, respectively, on the standardized target. In the separate Metropolis–Hastings example, 95% interval coverage on the test set rose from 32.6% for intervals based on weight uncertainty alone to 94.4% when the model included observation noise.
+This vignette explores the use of Bayesian neural networks (BNNs) to predict diabetes progression and quantify predictive uncertainty using the diabetes dataset from scikit-learn. The dataset contains baseline measurements from 442 patients, including 10 numerical features, and a continuous measure of disease progression one year after baseline. We use 353 observations for training and 89 for testing. Its relatively small sample size makes it useful for demonstrating how Bayesian methods account for uncertainty in model predictions.
 
-## Example Dataset: Diabetes Progression
-
-### Dataset Overview
-
-This project uses the **Diabetes dataset** included in Python's `scikit-learn` library. The dataset contains baseline measurements from 442 diabetes patients and a quantitative measure of disease progression one year after baseline. We use it as a regression example to demonstrate Bayesian neural networks and compare methods for estimating posterior distributions and predictive uncertainty.
-
-### Dataset Characteristics
-
-| Characteristic | Description |
-|---|---|
-| Source | `sklearn.datasets.load_diabetes()` |
-| Observations | 442 patients |
-| Predictors | 10 numerical features |
-| Response | Continuous measure of disease progression one year after baseline |
-| Missing values | None |
-| Training observations | 353 |
-| Testing observations | 89 |
-
-The 10 predictor variables are:
-
-- `age`: Age
-- `sex`: Sex
-- `bmi`: Body mass index
-- `bp`: Average blood pressure
-- `s1`–`s6`: Six blood serum measurements
-
-The response variable, `target`, represents a quantitative measure of disease progression one year after the baseline measurements. Because the outcome is continuous, this is a **regression task**, not a classification task.
-
-The predictor variables in the scikit-learn version of the dataset have already been mean-centered and scaled. They are not expressed in their original measurement units.
-
-### Use in This Project
-
-The scikit-learn diabetes dataset is used in this project to demonstrate and compare Bayesian neural networks trained using variational inference (VI) and Markov chain Monte Carlo (MCMC). It contains 442 observations, 10 numerical baseline features, and a continuous target measuring disease progression one year after baseline. This dataset is particularly suitable because its relatively small sample size makes predictive uncertainty an important consideration, allowing us to demonstrate how Bayesian methods quantify uncertainty in their predictions. Additionally, the dataset has no missing values and requires minimal preprocessing, making it practical for focusing on the underlying modeling techniques. We use it as a regression task to compare the predictive performance and uncertainty estimates of VI and MCMC, evaluating the models using metrics such as RMSE and predictive interval coverage.
-
-### Data Access
-
-A copy of the dataset is provided in `data/diabetes.csv`. The original dataset can also be loaded directly through `sklearn.datasets.load_diabetes()`.
-
-**Original source:** [Scikit-learn Diabetes Dataset Documentation](https://scikit-learn.org/stable/datasets/toy_dataset.html#diabetes-dataset)
+The notebooks begin with a deterministic neural network and then compare variational inference (VI), Hamiltonian Monte Carlo (HMC), and random-walk Metropolis–Hastings methods for estimating uncertainty in neural network weights. In the VI and HMC comparison, the models achieve test root mean squared errors (RMSE) of 0.727 and 0.707, respectively, on the standardized target. The separate Metropolis–Hastings example demonstrates the importance of accounting for observation noise: 95% predictive interval coverage on the test set increases from 32.6% when considering weight uncertainty alone to 94.4% when observation noise is included.
 
 ## Repository contents
 
