@@ -42,18 +42,9 @@ The response variable, `target`, represents a quantitative measure of disease pr
 
 The predictor variables in the scikit-learn version of the dataset have already been mean-centered and scaled. They are not expressed in their original measurement units.
 
-### Why This Dataset?
-
-The dataset is useful for illustrating Bayesian neural networks for several reasons:
-
-- **Small sample size:** With 442 observations, it provides a manageable example for demonstrating Monte Carlo methods and examining predictive uncertainty.
-- **Straightforward preprocessing:** The dataset contains no missing values, and its predictors are already standardized.
-- **Continuous outcome:** Disease progression provides a regression target that allows us to compare predicted values with observed outcomes.
-- **Uncertainty estimation:** We can examine not only how accurately each model predicts disease progression, but also how uncertain those predictions are.
-
 ### Use in This Project
 
-The data are divided into 353 training observations and 89 testing observations. Models are fitted using the training data, and their predictive performance and uncertainty are evaluated on the held-out test set. Performance is assessed using test RMSE and predictive interval coverage, alongside posterior and predictive diagnostic checks.
+The scikit-learn diabetes dataset is used in this project to demonstrate and compare Bayesian neural networks trained using variational inference (VI) and Markov chain Monte Carlo (MCMC). It contains 442 observations, 10 numerical baseline features, and a continuous target measuring disease progression one year after baseline. This dataset is particularly suitable because its relatively small sample size makes predictive uncertainty an important consideration, allowing us to demonstrate how Bayesian methods quantify uncertainty in their predictions. Additionally, the dataset has no missing values and requires minimal preprocessing, making it practical for focusing on the underlying modeling techniques. We use it as a regression task to compare the predictive performance and uncertainty estimates of VI and MCMC, evaluating the models using metrics such as RMSE and predictive interval coverage.
 
 ### Data Access
 
